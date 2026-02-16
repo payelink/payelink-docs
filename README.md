@@ -1,55 +1,52 @@
-# Mintlify Starter Kit
+# Payelink Technical Documentation
 
-Use the starter kit to get your docs deployed and ready to customize.
+Technical documentation for the **Payelink SDKs**: a set of Python SDKs for agent discovery, identity, and payments.
 
-Click the green **Use this template** button at the top of this repo to copy the Mintlify starter kit. The starter kit contains examples with
+## What This Docs Cover
 
-- Guide pages
-- Navigation
-- Customizations
-- API reference pages
-- Use of popular components
+| SDK | Purpose |
+|-----|---------|
+| **Search** (`payelink-agent-search`) | Discover AI agents across protocols (A2A, ACP, custom registries). One search, discover agents from anywhere. |
+| **Identity** (`payelink-agent-identity`) | Decentralized agent identities (`did:key`), DID document generation/resolution, and agent-to-agent trust verification. |
+| **Pay** (`payelink-agent-pay`) | Wallet transfers via the Payelink Payment API: type-safe, retries, and payment-specific error handling. |
 
-**[Follow the full quickstart guide](https://starter.mintlify.com/quickstart)**
+Use this site for:
 
-## AI-assisted writing
-
-Set up your AI coding tool to work with Mintlify:
-
-```bash
-npx skills add https://mintlify.com/docs
-```
-
-This command installs Mintlify's documentation skill for your configured AI tools like Claude Code, Cursor, Windsurf, and others. The skill includes component reference, writing standards, and workflow guidance.
-
-See the [AI tools guides](/ai-tools) for tool-specific setup.
+- **Getting started** – Installation, quick start, and configuration for each SDK
+- **Guides** – Common workflows, examples, and best practices
+- **API reference** – Endpoints, request/response shapes, and SDK usage
 
 ## Development
 
-Install the [Mintlify CLI](https://www.npmjs.com/package/mint) to preview your documentation changes locally. To install, use the following command:
+### Prerequisites
 
-```
+- [Node.js](https://nodejs.org/)
+
+### Run the docs locally
+
+Install the docs CLI:
+
+```bash
 npm i -g mint
 ```
 
-Run the following command at the root of your documentation, where your `docs.json` is located:
+From the root of this repo (where `docs.json` is):
 
-```
+```bash
 mint dev
 ```
 
-View your local preview at `http://localhost:3000`.
-
-## Publishing changes
-
-Install our GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app) to propagate changes from your repo to your deployment. Changes are deployed to production automatically after pushing to the default branch.
-
-## Need help?
+Open **http://localhost:3000** to preview.
 
 ### Troubleshooting
 
-- If your dev environment isn't running: Run `mint update` to ensure you have the most recent version of the CLI.
-- If a page loads as a 404: Make sure you are running in a folder with a valid `docs.json`.
+- **Dev server won’t start:** Run `mint update` to get the latest CLI.
+- **404 on a page:** Run from the folder that contains `docs.json`.
 
-### Resources
-- [Mintlify documentation](https://mintlify.com/docs)
+## Publishing
+
+Connect the docs platform’s GitHub app from your dashboard so pushes to the default branch deploy to production automatically.
+
+## Resources
+
+- [Payelink SDKs](../) – Search, Identity, and Pay SDK source in this repo
