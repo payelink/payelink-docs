@@ -1,0 +1,151 @@
+/* Landing page styling – black and white, with dark theme support.
+   Scoped under .landing-page so other pages are unaffected. */
+
+.landing-page {
+  --landing-max-width: 100%;
+  --landing-spacing: 2.5rem;
+  --landing-section-gap: 2rem;
+  /* Light theme: black and white */
+  --landing-text: #000000;
+  --landing-text-muted: #333333;
+  --landing-heading: #000000;
+  max-width: var(--landing-max-width);
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: var(--landing-spacing);
+  padding-right: var(--landing-spacing);
+}
+
+/* Dark theme: white and near-black */
+[data-theme="dark"] .landing-page,
+.dark .landing-page {
+  --landing-text: rgba(255, 255, 255, 0.9);
+  --landing-text-muted: rgba(255, 255, 255, 0.75);
+  --landing-heading: #ffffff;
+}
+
+.landing-hero {
+  margin-bottom: var(--landing-section-gap);
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.landing-hero h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+  color: var(--landing-heading);
+}
+
+.landing-hero p {
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--landing-text-muted);
+  max-width: 100%;
+}
+
+.landing-section {
+  margin-top: var(--landing-section-gap);
+  margin-bottom: 3rem;
+}
+
+.landing-section h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  color: var(--landing-heading);
+}
+
+.landing-section .landing-section-intro {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--landing-text-muted);
+  margin-bottom: 1.25rem;
+}
+
+.landing-section .landing-section-intro strong {
+  color: var(--landing-text);
+}
+
+.landing-section .landing-section-intro + p {
+  margin-bottom: 1.5rem;
+  color: var(--landing-text-muted);
+}
+
+/* Products section heading and subheading (above the three product cards) */
+.landing-products-header {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+}
+
+.landing-products-header h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  color: var(--landing-heading);
+}
+
+.landing-products-subheading {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--landing-text-muted);
+  margin: 0;
+}
+
+/* Links in landing: black in light theme, white in dark */
+.landing-page a {
+  color: var(--landing-text);
+}
+
+[data-theme="dark"] .landing-page a,
+.dark .landing-page a {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.landing-page a:hover {
+  opacity: 0.85;
+}
+
+/* Body text in landing uses theme colors */
+.landing-page p {
+  color: var(--landing-text-muted);
+}
+
+/* Card grid spacing – cards get consistent gap */
+.landing-page .card-group,
+.landing-page [class*="columns"] {
+  margin-top: 0;
+}
+
+/* Cards: black/white only, dark-theme aware (Mintlify cards inherit; we ensure text contrast) */
+.landing-page .card {
+  color: var(--landing-text);
+}
+
+/* Note/callout in landing – subtle spacing, B&W */
+.landing-page .callout {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+  color: var(--landing-text-muted);
+}
+
+/* Get started section – spacing below Products */
+.landing-get-started-header {
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.landing-get-started-header h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  color: var(--landing-heading);
+}
+
+/* "More from Payelink" section – optional tighter top margin */
+.landing-more {
+  margin-top: 2.5rem;
+}

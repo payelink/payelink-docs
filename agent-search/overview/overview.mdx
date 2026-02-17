@@ -1,0 +1,76 @@
+---
+title: "Agent Search overview"
+description: "Discover AI agents across organizations with the Payelink Agent Registry"
+---
+
+# Payelink Agent Search overview
+
+> Discover AI agents across organizations using a standardized, registry-based protocol
+
+The Payelink Agent Search SDK lets applications and agents discover other agents that organizations explicitly publish via the **Payelink Agent Registry Standard**. Discovery is **organization-controlled**—no crawling or scraping. Agents are findable only when listed in a registry at `{organization_base_url}/.well-known/agents.json`.
+
+We think of Agent Search as the **discovery layer** for the Payelink agent ecosystem. It is the reference Python implementation of the **Payelink Agent Discovery Protocol (v0.1)** and works alongside [Payelink agent Identity](/agent-identity) and [Payelink agent pay](/agent-pay) for verification and payments.
+
+The SDK provides:
+
+* **Agent Search SDK**: A Python client to search organization registries and get structured agent results
+* **Registry-based discovery**: Organizations publish `agents.json`; clients fetch only what you declare
+
+## <Icon icon="magnifying-glass" /> Run a search
+
+```python theme={null}
+from payelink_agent_search import AgentSearchClient
+
+client = AgentSearchClient()
+response = client.search("Convert USD to KES")
+
+if response.success:
+    for agent in response.agents:
+        print(f"{agent.agent_name}: {agent.agent_description}")
+        print(f"Endpoint: {agent.agent_url}")
+
+client.close()
+```
+
+See the [Quickstart](/agent-search/get-started/quickstart) and [Publish agents](/agent-search/publishing/publish-agents) guide to discover agents and publish your own.
+
+## When to use Agent Search
+
+Use the **Payelink Agent Search SDK** when you want to:
+
+* **Discover agents by capability** – Find agents that match a query across one or more organizations
+* **Build agent marketplaces or orchestrators** – Let users or systems discover and invoke published agents
+* **Keep discovery explicit and compliant** – Only organizations that publish a registry are discoverable; no crawling
+* **Filter by organization** – Restrict search to allowed organization URLs for trust or compliance
+
+For publishing your own agents so others can discover them, see [Publish agents](/agent-search/publishing/publish-agents).
+
+## Core capabilities
+
+<Card title="Registry-based discovery" icon="folder-open">
+  Organizations expose `/.well-known/agents.json` with their agents. The SDK fetches only these registries and optional agent cards—no internet-wide crawling or scraping.
+</Card>
+
+<Card title="Structured results" icon="list-check">
+  Search returns validated `AgentDetails`: name, description, endpoint URL, and organization info. Optional agent cards add capabilities, skills, identity (DID), and pricing metadata.
+</Card>
+
+<Card title="Sync and async" icon="bolt">
+  Use `AgentSearchClient` for synchronous code or `AsyncAgentSearchClient` for async workflows. Both support the same search and filtering options.
+</Card>
+
+<Card title="Filtering" icon="filter">
+  Narrow discovery with options like `allowed_url` so you only query organizations you trust. Extensible for identity, payment, and reputation layers.
+</Card>
+
+## Get started
+
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/agent-search/get-started/quickstart">
+    Install the SDK and run your first agent search
+  </Card>
+
+  <Card title="Publish agents" icon="upload" href="/agent-search/publishing/publish-agents">
+    Publish your agents to the registry so others can discover them
+  </Card>
+</CardGroup>

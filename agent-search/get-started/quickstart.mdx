@@ -1,0 +1,131 @@
+---
+title: "Quickstart"
+description: "Get started with Payelink agent search in minutes"
+---
+
+> Discover AI agents across organizations in minutes
+
+This guide walks you through using the **Payelink Agent Search SDK** to discover agents published by organizations via the Payelink Agent Registry Standard. You'll search for agents and work with structured results.
+
+## Prerequisites
+
+Before you begin, make sure you have:
+
+- **Python 3.8+**
+- **uv**, **pip**, or your preferred package manager
+
+<Note>
+  The SDK fetches organization-published agent registries at `{organization_base_url}/.well-known/agents.json`. Discovery is **explicit and organization-controlled**—agents are discoverable only if their organization lists them in their registry.
+</Note>
+
+### Step 1: Install the SDK
+
+<CodeGroup>
+  ```bash uv theme={null}
+  uv add payelink-agent-search
+  uv sync
+  ```
+
+  ```bash pip theme={null}
+  pip install payelink-agent-search
+  ```
+</CodeGroup>
+
+### Step 2: Create a client and run a search
+
+```python theme={null}
+from payelink_agent_search import AgentSearchClient
+
+client = AgentSearchClient()
+
+response = client.search("Convert USD to KES")
+
+if response.success:
+    for agent in response.agents:
+        print(f"{agent.agent_name}: {agent.agent_description}")
+        print(f"Endpoint: {agent.agent_url}")
+else:
+    print(f"Error: {response.error}")
+
+client.close()
+```
+
+### Step 3: Use the results
+
+The `SearchResponse` gives you structured agent details:
+
+- **agent_name** – Display name of the agent
+- **agent_description** – What the agent does
+- **agent_url** – Endpoint to invoke the agent
+- **organization_name** / **organization_url** – Who published the agent
+
+You can iterate over `response.agents` to integrate discovered agents into your application.
+
+## How does it work?
+
+The Payelink Agent Search SDK:
+
+1. **Fetches registries** – Calls `{org}/.well-known/agents.json` for each organization in scope (no crawling or scraping).
+2. **Parses agent metadata** – Reads organization-published agent lists and optional agent cards.
+3. **Returns structured results** – Validated `AgentDetails` with name, description, URL, and organization info.
+4. **Supports filtering** – Optional filters such as `allowed_url` to limit which organizations are queried.
+
+Key principles: **no internet-wide crawling**, **organization opt-in only**, and **registry-based discovery**. The protocol is extensible for identity, payment, and reputation layers.
+
+## Async usage
+
+For async applications, use `AsyncAgentSearchClient`:
+
+```python theme={null}
+import asyncio
+from payelink_agent_search import AsyncAgentSearchClient
+
+async def main():
+    async with AsyncAgentSearchClient() as client:
+        response = await client.search("translation agent")
+
+        if response.success:
+            for agent in response.agents:
+                print(agent.agent_name)
+
+asyncio.run(main())
+```
+
+## Filtering and options
+
+Narrow searches by organization URLs:
+
+```python theme={null}
+response = client.search(
+    query="Financial services",
+    allowed_url=[
+        "https://org1.example.com",
+        "https://org2.example.com"
+    ]
+)
+```
+
+## Error handling
+
+Handle SDK errors explicitly:
+
+```python theme={null}
+from payelink_agent_search.errors import SdkError
+
+try:
+    response = client.search("test query")
+except SdkError as e:
+    print(f"SDK Error: {e}")
+```
+
+Common error types: `SdkError`, `HttpStatusError`, `NetworkError`, `TimeoutError`, `InvalidResponseError`.
+
+## Next steps
+
+Now that you've run your first agent search:
+
+- **Registry specification** – Learn how organizations publish [agent registries and agent cards](/agent-search/publishing/publish-agents).
+
+<Tip>
+  The SDK is in **v0.1.x (early development)**. The specification may evolve; check the [Payelink Agent Discovery Protocol](https://github.com/payelink) for updates.
+</Tip>

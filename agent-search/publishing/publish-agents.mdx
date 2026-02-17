@@ -1,0 +1,107 @@
+---
+title: "Publish agents"
+description: "How to publish agents to the Payelink Agent Registry"
+---
+
+> Make your agents discoverable via the Payelink Agent Registry Standard
+
+This guide explains how to publish your agents so they can be discovered by applications and other agents using the **Payelink Agent Search SDK** and the **Payelink Agent Discovery Protocol (v0.1)**.
+
+## Overview
+
+Discovery is **organization-controlled**. Agents are discoverable only when your organization lists them in a **registry** exposed at a well-known URL. No crawling or scraping is involved—clients fetch only the registries and agent cards you publish.
+
+**What you need to do:**
+
+1. Expose an **organization registry** at `/.well-known/agents.json`.
+2. Optionally provide **agent cards** with extended metadata for each agent.
+
+## Step 1: Expose the organization registry
+
+Your organization must expose a registry at:
+
+```
+GET {organization_base_url}/.well-known/agents.json
+```
+
+For example, if your base URL is `https://acme.com`, the registry must be available at `https://acme.com/.well-known/agents.json`.
+
+### Registry format
+
+The response must be valid JSON. Required structure:
+
+```json
+{
+  "organization": {
+    "name": "Acme Finance Ltd",
+    "website": "http://127.0.0.1:2024"
+  },
+  "version": "1.0.0",
+  "agents": [
+    {
+      "id": "currency-converter",
+      "name": "Currency Converter",
+      "description": "A specialized assistant for currency conversions and exchange rate queries.",
+      "agent_card_url": "/.well-known/currency-converter-agent-card.json"
+    },
+    {
+      "id": "budget-planner",
+      "name": "Budget Planner",
+      "description": "Helps users plan monthly budgets, categorize expenses, and set savings goals.",
+      "agent_card_url": "/.well-known/budget-planner-agent-card.json"
+    }
+  ]
+}
+```
+
+| Field | Description |
+| ----- | ----------- |
+| `organization.name` | Display name of your organization. |
+| `organization.website` | Base URL of your organization (e.g. your API or docs origin). |
+| `version` | Schema version of the registry (e.g. `"1.0.0"`). |
+| `agents` | Array of agents you want to make discoverable. |
+| `agents[].id` | Unique identifier for the agent within your organization. |
+| `agents[].name` | Display name of the agent. |
+| `agents[].description` | Short description of what the agent does. |
+| `agents[].agent_card_url` | Path or URL to the agent card JSON (relative to the organization base or absolute). Resolved with `organization.website` to fetch extended metadata (capabilities, skills, identity, etc.). |
+
+If you omit `agent_card_url`, discovery clients will still see the agent's basic info from the registry but won't have extended metadata from a card.
+
+## Step 2: Create agent cards (recommended)
+
+Each **agent card** is a JSON document at the URL you set in `agents[].agent_card_url`. If the value is a path (e.g. `"/.well-known/currency-converter-agent-card.json"`), clients resolve it against `organization.website` to fetch the card. The card provides extended metadata so that discovery clients can filter and use your agents effectively.
+
+### What to include in an agent card
+
+Agent cards can include (per the specification):
+
+- **DID-based identity** – For verification and trust.
+- **Capabilities** – What the agent can do.
+- **Skills** – Concrete skills or domains.
+- **Input/output modes** – How to invoke the agent and what it returns.
+- **Optional pricing metadata** – For payment and billing integration.
+
+Exact schema and required fields are defined in the [Payelink Agent Discovery Protocol](https://github.com/payelink); use the latest spec version your registry declares.
+
+## Implementation tips
+
+- **HTTPS** – Serve both the registry and agent cards over HTTPS.
+- **Content-Type** – Serve `agents.json` and agent card URLs with `Content-Type: application/json`.
+- **Caching** – You may set cache headers; clients may cache registries and cards for a short period.
+- **Stability** – Keep `agents[].id` and `agent_card_url` values stable so that clients and bookmarks keep working.
+- **Versioning** – Use the top-level `version` field and schema versions in registry and cards so clients can adapt.
+
+## Security considerations
+
+- **Opt-in only** – Only organizations that explicitly publish a registry are discoverable. You control exactly which agents are listed.
+- **No scraping** – Discovery is registry-based; clients do not crawl your site beyond the well-known URL and the card URLs you declare.
+- **Identity** – Agent cards can include DIDs for identity verification. Future versions may support signed registries.
+
+## Next steps
+
+- **Discover agents** – See the [Quickstart](/agent-search/get-started/quickstart) for how to use the Payelink Agent Search SDK to discover agents.
+- **Identity & pay** – Integrate [Payelink agent Identity](/agent-identity) and [Payelink agent pay](/agent-pay) for verification and payments.
+
+<Tip>
+  The Agent Registry Specification is in **v0.1** and may evolve. Check the [Payelink Agent Discovery Protocol](https://github.com/payelink) for the latest schema and examples.
+</Tip>
